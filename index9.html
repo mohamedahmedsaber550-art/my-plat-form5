@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>منصة الطلاب</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* تنسيق عام */
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      animation: slideDown 1s ease-out;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #00d4ff;
+      text-shadow: 0px 0px 10px #00d4ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00d4ff;
+      text-shadow: 0px 0px 5px #00d4ff;
+      transform: scale(1.1);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      animation: bounceIn 2s;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      background: #00d4ff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.4s;
+      box-shadow: 0px 0px 15px #00d4ff;
+    }
+
+    .hero button:hover {
+      background: #fff;
+      color: #00d4ff;
+      box-shadow: 0px 0px 25px #00d4ff;
+      transform: scale(1.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      margin-top: 50px;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    /* الحركات */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00d4ff; }
+      to { text-shadow: 0 0 25px #00d4ff, 0 0 50px #00d4ff; }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 منصة الطلاب</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="subjects.html">المواد</a>
+      <a href="schedule.html">جدول الحصص</a>
+      <a href="materials.html">الملفات</a>
+      <a href="teacher.html">المدرس</a>
+      <a href="contact.html">استفسارات</a>
+      <a href="login.html">تسجيل الدخول</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>مرحباً بكم في منصتكم التعليمية 👩‍🎓👨‍🎓</h2>
+    <p>هنا تقدر تتابع موادك، تحمّل مذكراتك، وتشوف جدولك بسهولة.</p>
+    <button onclick="window.location.href='subjects.html'">🚀 ابدأ</button>
+  </section>
+
+  <footer>
+    <p>© 2025 منصة الطلاب</p>
+  </footer>
+
+  <script>
+    // حركة عند تمرير الصفحة (Scroll Animation)
+    window.addEventListener("scroll", function() {
+      let hero = document.querySelector(".hero");
+      let footer = document.querySelector("footer");
+      if(window.scrollY > 50){
+        hero.style.transform = "scale(1.02)";
+      } else {
+        hero.style.transform = "scale(1)";
+      }
+      if(window.scrollY > 300){
+        footer.style.opacity = "1";
+      }
+    });
+  </script>
+</body>
+</html>

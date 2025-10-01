@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الاستفسارات</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* خلفية نجوم */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: moveStars 100s linear infinite;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      animation: slideDown 1s ease-out;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #00d4ff;
+      text-shadow: 0px 0px 10px #00d4ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0px 0px 25px rgba(0, 212, 255, 0.4);
+      width: 400px;
+      backdrop-filter: blur(8px);
+      text-align: right;
+      animation: zoomIn 1.5s ease-in-out;
+    }
+
+    form label {
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    form input:focus, form textarea:focus {
+      background: rgba(0, 212, 255, 0.2);
+      box-shadow: 0px 0px 10px #00d4ff;
+      transform: scale(1.03);
+    }
+
+    form button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: #00d4ff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0px 0px 15px #00d4ff;
+      margin-top: 10px;
+    }
+
+    form button:hover {
+      background: #fff;
+      color: #00d4ff;
+      transform: scale(1.1);
+      box-shadow: 0px 0px 25px #00d4ff;
+      animation: pulse 1s infinite;
+    }
+
+    /* الحركات */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00d4ff; }
+      to { text-shadow: 0 0 25px #00d4ff, 0 0 50px #00d4ff; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 15px #00d4ff; }
+      50% { box-shadow: 0 0 30px #00d4ff; }
+      100% { box-shadow: 0 0 15px #00d4ff; }
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 10000px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header>
+    <h1>💬 استفسارات الطلاب</h1>
+  </header>
+
+  <section>
+    <form>
+      <label>الاسم:</label><br>
+      <input type="text" placeholder="اكتب اسمك"><br>
+
+      <label>البريد الإلكتروني:</label><br>
+      <input type="email" placeholder="example@mail.com"><br>
+
+      <label>سؤالك:</label><br>
+      <textarea rows="5" placeholder="اكتب استفسارك هنا"></textarea><br>
+
+      <button type="submit">📨 إرسال</button>
+    </form>
+  </section>
+</body>
+</html>

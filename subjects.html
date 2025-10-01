@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>المواد الدراسية</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* خلفية نجوم متحركة */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: moveStars 100s linear infinite;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      animation: slideDown 1s ease-out;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #00d4ff;
+      text-shadow: 0px 0px 10px #00d4ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00d4ff;
+      text-shadow: 0px 0px 5px #00d4ff;
+      transform: scale(1.1);
+    }
+
+    section {
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    ul li {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      font-size: 1.2rem;
+      transition: 0.4s;
+      cursor: pointer;
+      box-shadow: 0px 0px 15px rgba(0, 212, 255, 0.3);
+      animation: bounceIn 1s ease forwards;
+      opacity: 0;
+    }
+
+    ul li:hover {
+      background: rgba(0, 212, 255, 0.2);
+      transform: scale(1.1);
+      box-shadow: 0px 0px 25px #00d4ff;
+    }
+
+    /* حركات دخول العناصر */
+    ul li:nth-child(1) { animation-delay: 0.2s; }
+    ul li:nth-child(2) { animation-delay: 0.4s; }
+    ul li:nth-child(3) { animation-delay: 0.6s; }
+    ul li:nth-child(4) { animation-delay: 0.8s; }
+    ul li:nth-child(5) { animation-delay: 1s; }
+    ul li:nth-child(6) { animation-delay: 1.2s; }
+
+    /* الحركات */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00d4ff; }
+      to { text-shadow: 0 0 25px #00d4ff, 0 0 50px #00d4ff; }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 10000px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header>
+    <h1>📚 المواد الدراسية</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="subjects.html">المواد</a>
+      <a href="schedule.html">جدول الحصص</a>
+      <a href="materials.html">الملفات</a>
+      <a href="teacher.html">المدرس</a>
+      <a href="contact.html">استفسارات</a>
+    </nav>
+  </header>
+
+  <section>
+    <ul>
+      <li>📐 رياضيات</li>
+      <li>🔬 علوم</li>
+      <li>📖 لغة عربية</li>
+      <li>🌍 دراسات اجتماعية</li>
+      <li>💻 حاسب آلي</li>
+      <li>🇬🇧 لغة إنجليزية</li>
+    </ul>
+  </section>
+</body>
+</html>

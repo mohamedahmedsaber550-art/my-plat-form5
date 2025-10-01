@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>صفحة المدرس</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      animation: slideDown 1s ease-out;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #00d4ff;
+      text-shadow: 0px 0px 10px #00d4ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    section {
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    section img {
+      border-radius: 50%;
+      border: 4px solid #00d4ff;
+      box-shadow: 0px 0px 25px #00d4ff;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    section h2 {
+      margin: 20px 0 10px;
+      font-size: 1.8rem;
+      color: #00d4ff;
+    }
+
+    section p {
+      max-width: 500px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    section a {
+      color: #00d4ff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    section a:hover {
+      color: #fff;
+      text-shadow: 0px 0px 10px #00d4ff;
+    }
+
+    /* خلفية نجوم */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: moveStars 100s linear infinite;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    /* الحركات */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00d4ff; }
+      to { text-shadow: 0 0 25px #00d4ff, 0 0 50px #00d4ff; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9);}
+      to { opacity: 1; transform: scale(1);}
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 10000px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header>
+    <h1>👨‍🏫 صفحة المدرس</h1>
+  </header>
+
+  <section>
+    <img src="assets/images/teacher.jpg" alt="صورة المدرس" width="200">
+    <h2>الأستاذ: محمد أحمد</h2>
+    <p>مدرس مادة الرياضيات - خبرة 10 سنوات في التدريس.</p>
+    <p>
+      يمكنك التواصل معي عبر صفحة الاستفسارات أو الإيميل: 
+      <a href="mailto:teacher@example.com">teacher@example.com</a>
+    </p>
+  </section>
+</body>
+</html>
